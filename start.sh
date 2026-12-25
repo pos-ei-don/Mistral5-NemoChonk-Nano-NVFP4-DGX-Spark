@@ -9,7 +9,7 @@ STATE_DIR=${STATE_DIR:-$PWD/state}   # holds the generated 2-bit head screen (~2
 IMAGE=${IMAGE:-nemochonk-spark:nvfp4}
 NAME=${NAME:-nemochonk}
 PORT=${PORT:-8000}
-SPARSE_EXPERTS=${SPARSE_EXPERTS:-1} # 1 = my sparse 4-bit expert kernel for decode steps of 1-8 tokens, 0 = FlashInfer's kernels
+SPARSE_EXPERTS=${SPARSE_EXPERTS:-1} # 1 = my sparse 4-bit expert kernel for decode steps of 1-16 tokens, 0 = FlashInfer's kernels
 OVERLAP=${OVERLAP:-1}         # 1 = run the sparse experts beside the rest of the layer when decoding (needs SPARSE_EXPERTS=1), 0 = one after the other
 TRUNK=${TRUNK:-nvfp4}        # nvfp4 (fastest) | mixed (ten blocks stay FP8) | fp8 (closest to the original)
 FP8_HEAD=${FP8_HEAD:-1}      # 1 = 8-bit output head (FP32 logits kept), 0 = BF16 head
